@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+:root {
+  --background: #04010f;
+  --foreground: #f8f7ff;
+  --accent-glow: rgba(242, 95, 255, 0.35);
+  --accent-glow-2: rgba(68, 227, 255, 0.2);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-neon-purple: #ff4dff;
+  --color-neon-green: #5af8c6;
+  --color-neon-orange: #ffb347;
+  --color-midnight: #0d0221;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 10% 10%, rgba(255, 77, 255, 0.13), transparent 55%),
+    radial-gradient(circle at 90% 20%, rgba(89, 247, 216, 0.15), transparent 55%),
+    radial-gradient(circle at 50% 80%, rgba(255, 167, 105, 0.22), rgba(7, 3, 24, 0.9)),
+    #04010f;
+  color: var(--foreground);
+  font-family: var(--font-geist-sans);
+  letter-spacing: 0.01em;
+}
+
+::selection {
+  background: rgba(255, 77, 255, 0.4);
+  color: #fdfcff;
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(15, 3, 29, 0.35));
+  box-shadow: 0 20px 45px rgba(12, 0, 22, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(24px);
+}
+
+.candy-highlight {
+  background: linear-gradient(120deg, rgba(255, 77, 255, 0.6), rgba(91, 248, 198, 0.6));
+  filter: drop-shadow(0 0 18px rgba(255, 77, 255, 0.35));
+}
+
+@keyframes float-slow {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
